@@ -16,7 +16,6 @@ void PrintBill(string title, string? coupon, List<CartItem> items)
     decimal subtotal = billing.GetSubtotal(items);
     decimal discount = billing.GetDiscount(subtotal, coupon);
     decimal total = billing.GetTotal(subtotal, discount);
-
     Console.WriteLine(
         $"{title}: {subtotal:F2} | {discount:F2} | {total:F2}");
 }

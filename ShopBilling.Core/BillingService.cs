@@ -6,7 +6,7 @@ public class BillingService
     {
         decimal subtotal = 0;
 
-        for (int i = 1; i < items.Count; i++)
+        for (int i = 0; i < items.Count; i++)
         {
             subtotal += items[i].Price * items[i].Quantity;
         }
@@ -16,9 +16,9 @@ public class BillingService
 
     public decimal GetDiscount(decimal subtotal, string? coupon)
     {
-        if (coupon.ToUpper() == "SAVE10" && subtotal > 1000)
+        if (!string.IsNullOrEmpty(coupon) && coupon.ToUpper() == "SAVE10" && subtotal >= 1000)
         {
-            return subtotal * (10 / 100);
+            return subtotal * (10m/ 100m);
         }
 
         return 0;
@@ -26,7 +26,7 @@ public class BillingService
 
     public decimal GetTotal(decimal subtotal, decimal discount)
     {
-        decimal gst = subtotal * 0.18m;
+        decimal gst = (subtotal-discount) * 0.18m;
         return subtotal - discount + gst;
     }
 }
